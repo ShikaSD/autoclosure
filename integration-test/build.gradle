@@ -1,0 +1,13 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm'
+    // Use for testing maven local
+//    id 'me.shika.autoclosure' version '1.0.0'
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
+    implementation project(":runtime")
+    testImplementation 'junit:junit:4.13.2'
+
+    kotlinCompilerPluginClasspath project(':kotlin-plugin')
+}

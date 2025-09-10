@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        mavenLocal()
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'autoclosure'
+
+include ':gradle-plugin'
+include ':kotlin-plugin'
+include ':runtime'
+include ':integration-test'
+
+project(':gradle-plugin').name = "autoclosure"

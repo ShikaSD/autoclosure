@@ -1,0 +1,16 @@
+apply plugin: "org.jetbrains.kotlin.jvm"
+
+configurations {
+    published
+    implementation.extendsFrom(published)
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib"
+    compileOnly "org.jetbrains.kotlin:kotlin-compiler-embeddable"
+
+    testImplementation 'dev.zacsweers.kctfork:core:0.8.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation project(":runtime")
+    testImplementation 'org.jetbrains.kotlin:kotlin-compiler-embeddable'
+}

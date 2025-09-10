@@ -1,0 +1,30 @@
+plugins {
+    id 'com.gradle.plugin-publish' version '1.2.0'
+    id 'maven-publish'
+    id 'java-gradle-plugin'
+    id 'org.jetbrains.kotlin.jvm'
+}
+
+apply from: rootProject.file('gradle/utils/embedded.gradle')
+
+gradlePlugin {
+    website = 'https://github.com/ShikaSD/autoclosure'
+    vcsUrl = 'https://github.com/ShikaSD/autoclosure.git'
+
+    plugins {
+        autoclosure {
+            id = "me.shika.autoclosure"
+            implementationClass = "me.shika.AutoClosurePlugin"
+            displayName = "Autoclosure"
+            description = "todo()"
+            tags.set(['kotlin', 'compiler-plugin', 'autoclosure'])
+        }
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8"
+    implementation "org.jetbrains.kotlin:kotlin-gradle-plugin-api"
+
+    embedded project(':kotlin-plugin')
+}
